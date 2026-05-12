@@ -1,5 +1,17 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import {
+  ClerkProvider,
+  SignInButton,
+  SignUpButton,
+  Show,
+  UserButton,
+} from "@clerk/nextjs";
+import { User } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Header } from "@/components/ui/header";
+import { ThemeProvider } from "@/components/theme-provider";
+import { ThemeToggle } from "@/components/theme-toggle";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -27,7 +39,39 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <ClerkProvider>
+          <ThemeProvider
+            defaultTheme="system"
+            storageKey="link-shortener-theme"
+          >
+            <Header>
+              <div className="flex items-center gap-2">
+                <Show when="signed-out">
+                  <SignInButton mode="redirect" forceRedirectUrl="/dashboard">
+                    <Button type="button">
+                      <User className="mr-2 h-4 w-4" />
+                      Sign in
+                    </Button>
+                  </SignInButton>
+                  <SignUpButton mode="redirect" forceRedirectUrl="/dashboard">
+                    <Button type="button" variant="outline">
+                      Sign up
+                    </Button>
+                  </SignUpButton>
+                </Show>
+                <Show when="signed-in">
+                  <div className="flex items-center gap-2">
+                    <UserButton />
+                  </div>
+                </Show>
+              </div>
+              <ThemeToggle />
+            </Header>
+            {children}
+          </ThemeProvider>
+        </ClerkProvider>
+      </body>
     </html>
   );
 }

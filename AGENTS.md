@@ -1,5 +1,13 @@
 <!-- BEGIN:nextjs-agent-rules -->
-# This is NOT the Next.js you know
+# Next.js Application
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
+This is a standard Next.js 16 application using the App Router with TypeScript and Tailwind CSS.
 <!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:app-auth-rules -->
+# Authentication Rules
+
+- All authentication in this app is handled exclusively by Clerk. No other authentication methods should be used.
+- The `/dashboard` page is a protected route and requires the user to be logged in to access it.
+- If a logged-in user attempts to access the homepage (`/`), they should be redirected to the `/dashboard` page.
+<!-- END:app-auth-rules -->
